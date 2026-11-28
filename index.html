@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آهنگ‌های من</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#09060a; --crypt:#140c14; --wine:#4a0e22; --blood:#8c1b3f;
+  --rose:#c2406b; --bone:#e9dfe6; --ash:#8f7f8c; --line:#2b1a2a;
+  --display:'UnifrakturCook','Times New Roman',serif;
+  --body:'Vazirmatn',Tahoma,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse at 50% -10%,#2a0f24 0%,var(--void) 55%) fixed;
+  color:var(--bone);font-family:var(--body);line-height:1.8;
+  min-height:100vh;padding-bottom:120px;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+
+/* hero */
+header{text-align:center;padding:64px 0 28px}
+.moon{width:64px;height:64px;margin:0 auto 18px;display:block}
+h1{font-family:var(--display);font-size:clamp(44px,12vw,76px);font-weight:700;line-height:1.1;color:var(--bone);
+  text-shadow:0 0 26px rgba(194,64,107,.45)}
+.tag{color:var(--ash);margin-top:8px;font-size:15px}
+.tg{
+  display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 26px;
+  background:var(--wine);border:1px solid var(--blood);border-radius:999px;
+  text-decoration:none;font-weight:600;transition:background .2s,box-shadow .2s;
+}
+.tg:hover{background:var(--blood);box-shadow:0 0 22px rgba(194,64,107,.45)}
+.tg svg{width:20px;height:20px;fill:currentColor}
+.rule{height:1px;margin:34px 0 8px;border:0;background:linear-gradient(90deg,transparent,var(--blood),transparent)}
+
+/* list */
+h2{font-size:15px;color:var(--ash);font-weight:600;margin:22px 4px 10px}
+.list{list-style:none;padding:0}
+.row{
+  display:flex;align-items:center;gap:14px;padding:10px 8px;border-radius:14px;cursor:pointer;
+  position:relative;transition:background .15s;
+}
+.row:hover{background:rgba(255,255,255,.04)}
+.row.on{background:linear-gradient(90deg,rgba(140,27,63,.28),rgba(140,27,63,.06))}
+.cover{
+  flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blood),#2a0f2e);border:1px solid var(--line);
+  overflow:hidden;font-family:var(--display);font-size:24px;
+}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover svg{width:22px;height:22px;fill:var(--bone)}
+.meta{flex:1;min-width:0}
+.t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a{font-size:13px;color:var(--ash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d{font-size:13px;color:var(--ash);font-variant-numeric:tabular-nums;direction:ltr}
+.row.on .t{color:var(--rose)}
+.bar{position:absolute;inset-inline:8px;bottom:0;height:2px;background:var(--line);border-radius:2px;display:none}
+.row.on .bar{display:block}
+.bar i{display:block;height:100%;width:0;background:var(--rose);border-radius:2px}
+
+/* player */
+.player{
+  position:fixed;inset-inline:0;bottom:0;background:rgba(14,8,14,.92);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));
+}
+.pin{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.pin .meta{flex:1}
+.pin button{
+  background:none;border:0;color:var(--bone);cursor:pointer;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;
+}
+.pin button:hover{background:rgba(255,255,255,.07)}
+.pin svg{width:22px;height:22px;fill:currentColor}
+.pin .main{background:var(--blood);width:46px;height:46px}
+.pin .main:hover{background:var(--rose)}
+.seek{max-width:640px;margin:8px auto 0;height:4px;background:var(--line);border-radius:4px;cursor:pointer;direction:ltr}
+.seek i{display:block;height:100%;width:0;background:var(--rose);border-radius:4px}
+.err{color:var(--rose);font-size:13px;text-align:center;margin-top:6px;min-height:1px}
+footer{text-align:center;color:var(--ash);font-size:13px;margin-top:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 8a26 26 0 1 0 12 40A22 22 0 0 1 44 8z" fill="#e9dfe6" opacity=".92"/></svg>
+    <h1 id="siteName"></h1>
+    <p class="tag" id="siteTag"></p>
+    <a class="tg" id="tgBtn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.3c.4-1.600-.6-2.300-1.700-1.900L1.600 9.500c-1.600.6-1.600 1.500-.3 1.900l5.800 1.800L20.600 4.700c.6-.4 1.200-.2.700.2z"/></svg>
+      کانال تلگرام من
+    </a>
+    <hr class="rule">
+  </header>
+
+  <main>
+    <h2>آهنگ‌ها</h2>
+    <ul class="list" id="list"></ul>
+    <p class="err" id="err" role="status"></p>
+  </main>
+  <footer id="foot"></footer>
+</div>
+
+<div class="player">
+  <div class="pin">
+    <button id="next" aria-label="آهنگ بعدی"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.500 6z" transform="matrix(-1 0 0 1 24 0)"/></svg></button>
+    <button class="main" id="play" aria-label="پخش / توقف"><svg viewBox="0 0 24 24"><path id="pp" d="M8 5v14l11-7z"/></svg></button>
+    <button id="prev" aria-label="آهنگ قبلی"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.500 6z"/></svg></button>
+    <div class="meta"><div class="t" id="pt">یه آهنگ انتخاب کن</div><div class="a" id="pa"></div></div>
+  </div>
+  <div class="seek" id="seek"><i id="seekFill"></i></div>
+</div>
+
+<script>
+/* ======== اینجا رو ویرایش کن ======== */
+const SITE = {
+  name: "Махдис♱𝆬",
+  tagline: "آهنگ‌هایی که شب‌ها گوش می‌دم",
+  telegram: "https://t.me/mahdiswwjjjj",   // لینک کانال تلگرامت
+  footer: "ساخته‌شده در تاریکی"
+};
+/* آهنگ‌ها به همین ترتیبی که اینجا می‌نویسی نمایش داده می‌شن.
+   فایل mp3 رو بذار توی پوشه music/ و اسمش رو اینجا بنویس.
+   cover اختیاریه (مثلاً "covers/1.jpg"). */
+const SONGS = [
+  { title: "Afsordegi",      artist: "Tlkhoon, NoTsH",       file: "music/1-afsordegi.mp3",      cover: "covers/1.jpg" },
+  { title: "Akharin Nafas",  artist: "Tlkhoon, NoTsH",       file: "music/2-akharin-nafas.mp3",  cover: "covers/2.jpg" },
+  { title: "Farshe Qermez",  artist: "Matin Fattahi, NoTsH", file: "music/3-farshe-qermez.mp3",  cover: "covers/3.jpg" },
+  { title: "back to friends", artist: "Sombr",               file: "music/4-back-to-friends.mp3", cover: "covers/4.jpg" }
+];
+/* =================================== */
+
+const $ = id => document.getElementById(id);
+const audio = new Audio();
+let cur = -1;
+
+$('siteName').textContent = SITE.name;
+$('siteTag').textContent = SITE.tagline;
+$('tgBtn').href = SITE.telegram;
+$('foot').textContent = SITE.footer;
+document.title = SITE.name;
+
+const PLAY = "M8 5v14l11-7z", PAUSE = "M6 5h4v14H6zM14 5h4v14h-4z";
+const fmt = s => isFinite(s) ? Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0") : "";
+
+const list = $('list');
+SONGS.forEach((s, i) => {
+  const li = document.createElement('li');
+  li.className = 'row'; li.tabIndex = 0;
+  li.innerHTML = `
+    <div class="cover">${s.cover ? `<img src="${s.cover}" alt="" loading="lazy">` : `<svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg>`}</div>
+    <div class="meta"><div class="t" dir="auto"></div><div class="a" dir="auto"></div></div>
+    <div class="d"></div>
+    <div class="bar"><i></i></div>`;
+  li.querySelector('.t').textContent = s.title;
+  li.querySelector('.a').textContent = s.artist;
+  li.addEventListener('click', () => choose(i));
+  li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(i); } });
+  list.appendChild(li);
+  const probe = new Audio(); probe.preload = 'metadata'; probe.src = s.file;
+  probe.addEventListener('loadedmetadata', () => li.querySelector('.d').textContent = fmt(probe.duration));
+});
+
+function choose(i){
+  if (i === cur) { toggle(); return; }
+  cur = i; $('err').textContent = '';
+  audio.src = SONGS[i].file; audio.play().catch(()=>{});
+  document.querySelectorAll('.row').forEach((r, k) => r.classList.toggle('on', k === i));
+  $('pt').textContent = SONGS[i].title; $('pa').textContent = SONGS[i].artist;
+}
+function toggle(){ if (cur < 0) { choose(0); return; } audio.paused ? audio.play() : audio.pause(); }
+function step(n){ choose((cur < 0 ? 0 : cur + n + SONGS.length) % SONGS.length); }
+
+$('play').onclick = toggle;
+$('next').onclick = () => step(1);
+$('prev').onclick = () => step(-1);
+audio.addEventListener('play',  () => $('pp').setAttribute('d', PAUSE));
+audio.addEventListener('pause', () => $('pp').setAttribute('d', PLAY));
+audio.addEventListener('ended', () => step(1));
+audio.addEventListener('error', () => { $('err').textContent = 'فایل این آهنگ پیدا نشد. مسیرش توی SONGS رو چک کن.'; });
+audio.addEventListener('timeupdate', () => {
+  const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+  $('seekFill').style.width = p + '%';
+  const f = document.querySelector('.row.on .bar i'); if (f) f.style.width = p + '%';
+});
+$('seek').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  if (audio.duration) audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+});
+</script>
+</body>
+</html>
